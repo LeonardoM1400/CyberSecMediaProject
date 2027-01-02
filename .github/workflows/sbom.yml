@@ -1,0 +1,28 @@
+name: SBOM
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  syft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: List packages with Syft
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        env:
+          SYFT_SOURCE_NAME: cybersec-site
+        with:
+          path: web
+          format: cyclonedx-json
+          artifact-name: cybersec-site-sbom.cdx.json
+          upload-artifact-retention: 90
