@@ -24,4 +24,8 @@ jobs:
           enable-cache: false
 
       - name: Scan workflows with Checkov
-        run: uvx --python 3.13 checkov@3.4.20 -d . --framework github_actions --compact
+        run: uvx --python 3.13 checkov@3.4.20 -d . --framework github_actions dockerfile --compact
+
+
+
+       
